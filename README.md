@@ -1,44 +1,56 @@
-# Lift Controller VLSI Design
+# Lift Controller VLSI – Lift Group Dispatcher
 
-A Verilog-based lift group dispatcher implemented using Synopsys Design Compiler and Synopsys IC Compiler II (ICC2).
+A Verilog-based Lift Group Dispatcher implemented using Synopsys Design Compiler and Synopsys IC Compiler II (ICC2), demonstrating RTL design, logic synthesis, and physical design implementation.
 
 ## Project Overview
 
-This project implements a lift group dispatcher and lift-car control logic using Verilog HDL. The design is taken through RTL development, synthesis, and physical-design implementation.
+This project implements a lift group dispatcher and lift-car control logic using Verilog HDL.
 
-The goal is to demonstrate a complete digital VLSI design flow, from RTL to a routed layout database.
+The system consists of a group dispatcher that manages lift requests and individual lift-car control logic that handles the movement and operation of each lift.
+
+The design is taken through a complete digital VLSI implementation flow, from RTL development and functional simulation to synthesis, floorplanning, placement, routing, and GDSII generation.
 
 ## Design Architecture
 
-The RTL contains two main modules:
+The RTL design contains two main modules:
 
-- `group_dispatcher` – handles lift request dispatching.
-- `lift_car` – implements individual lift-car control logic.
+- **group_dispatcher:** Hanerrorr dles lift request allocation and dispatching based on the control logic.
+- **lift_car:** Implements individual lift-car control logic, including floor position and movement direction.
 
-See the source code in the `rtl/` directory for the detailed implementation.
+The design uses Verilog HDL for modular digital system implementation.
 
-## Tools and Technology
+Refer to the `rtl/` directory for the complete RTL source code.
 
-- Verilog HDL
-- Synopsys Design Compiler
-- Synopsys IC Compiler II (ICC2)
-- NanGate 45 nm standard-cell library
-- Rocky Linux
+## Tools and Technologies
 
-## Project Structure
+| Category              | Technology               |
+| --------------------- | ------------------------ |
+| HDL                   | Verilog HDL              |
+| Simulation            | Synopsys VCS             |
+| Waveform Analysis     | Synopsys Verdi           |
+| Logic Synthesis       | Synopsys Design Compiler |
+| Physical Design       | Synopsys IC Compiler II  |
+| Standard Cell Library | NanGate 45 nm            |
+| Operating System      | Rocky Linux              |
+
+## Project Directory Structure
 
 ```text
 Lift-Controller-VLSI/
+│
 ├── rtl/
 │   └── lift_group_dispatcher.v
+│
 ├── tb/
 │   └── tb_lift_group_dispatcher.v
+│
 ├── synthesis/
 │   ├── netlist.v
 │   ├── constraints.sdc
 │   ├── li.area
 │   ├── li.timing
 │   └── li.power
+│
 ├── physical_design/
 │   ├── lift_group_dispatcher_routed.v
 │   ├── lift_group_dispatcher_routed.sdf
@@ -48,46 +60,121 @@ Lift-Controller-VLSI/
 │   ├── power.rpt
 │   ├── drc.rpt
 │   └── lvs.rpt
+│
+├── screenshots/
+│   ├── lift_waveform_1.png
+│   ├── lift_waveform_2.png
+│   ├── lift_block_diagram.png
+│   ├── lift_synthesis_1.png
+│   ├── lift_synthesis_2.png
+│   ├── lift_icc2.png
+│   └── lift_lvs.png
+│
 ├── run_synth.tcl
 └── run_icc2.tcl
 ```
 
 ## Implementation Flow
 
-1. RTL design using Verilog.
-2. Functional simulation using the testbench.
-3. Logic synthesis using Synopsys Design Compiler.
-4. Floorplanning and physical implementation using ICC2.
-5. Placement and routing.
-6. Generation of routed Verilog, timing reports, and GDSII layout.
+The project follows the digital VLSI design flow:
+
+1. RTL design using Verilog HDL.
+2. Functional verification using a Verilog testbench.
+3. Simulation and waveform analysis.
+4. Logic synthesis using Synopsys Design Compiler.
+5. Floorplanning using Synopsys ICC2.
+6. Placement and clock/power planning as configured in the physical design flow.
+7. Routing and physical verification.
+8. Generation of routed Verilog, timing reports, and GDSII layout.
+
+## Implementation Screenshots
+
+### 1. Lift Waveform
+
+The following waveforms demonstrate the functional simulation of the lift group dispatcher. Waveform 2 continues the simulation shown in Waveform 1.
+
+
+
+
+
+### 2. Lift Block Diagram
+
+Block-level representation of the lift group dispatcher and lift-car control architecture.
+
+
+
+### 3. Synthesis Results
+
+Synthesis implementation using Synopsys Design Compiler, showing the synthesized design and related results.
+
+
+
+
+
+### 4. Physical Design – ICC2
+
+Physical design implementation using Synopsys IC Compiler II (ICC2).
+
+
+
+### 5. LVS Verification
+
+LVS verification results from the physical design flow.
+
+
 
 ## Physical Design Results
 
-The available ICC2 reports show:
+The available ICC2 reports show the following results:
 
-| Check | Result |
-|---|---|
-| GDSII generation | Completed |
-| Routed nets | 983 |
-| Routing DRC violations | 0 |
-| LVS open nets | 2 (VDD and VSS) |
-| LVS short violations | 0 |
+| Parameter              | Result          |
+| ---------------------- | --------------- |
+| GDSII Generation       | Completed       |
+| Routed Nets            | 983             |
+| Routing DRC Violations | 0               |
+| LVS Open Nets          | 2 (VDD and VSS) |
+| LVS Short Violations   | 0               |
 
-**Important:** The LVS report identifies open VDD and VSS nets because valid top-level PG pin shapes are missing. Therefore, LVS is not yet clean. The DRC report also contains warnings about unplaced VDD and VSS ports.
+**LVS Status:** The current LVS report identifies two open nets associated with VDD and VSS. Therefore, the design has not yet achieved a clean LVS result. The physical verification flow still requires power/ground connectivity correction.
 
-## Output Files
+## Generated Output Files
 
-- `physical_design/lift_group_dispatcher.gds` – generated GDSII layout.
-- `physical_design/lift_group_dispatcher_routed.v` – routed Verilog netlist.
-- `physical_design/timing.rpt` – timing report.
-- `physical_design/power.rpt` – power report.
-- `physical_design/drc.rpt` – routing DRC report.
-- `physical_design/lvs.rpt` – LVS report.
+Important implementation outputs include:
 
-The GDSII file can be downloaded and opened using a compatible layout viewer such as KLayout.
+- `physical_design/lift_group_dispatcher.gds` – GDSII layout database.
+- `physical_design/lift_group_dispatcher_routed.v` – Routed Verilog netlist.
+- `physical_design/lift_group_dispatcher_routed.sdf` – Timing annotation file.
+- `physical_design/timing.rpt` – Timing analysis report.
+- `physical_design/power.rpt` – Power analysis report.
+- `physical_design/drc.rpt` – Design Rule Check report.
+- `physical_design/lvs.rpt` – Layout Versus Schematic report.
+
+The generated GDSII file can be opened using a compatible layout viewer such as KLayout.
+
+## Learning Outcomes
+
+Through this project, I gained practical exposure to:
+
+- Modular RTL development using Verilog HDL.
+- Digital system simulation and waveform analysis.
+- Logic synthesis and technology mapping.
+- Understanding standard-cell libraries.
+- Physical design implementation using Synopsys ICC2.
+- Placement and routing concepts.
+- Timing, power, DRC, and LVS report analysis.
+- GDSII generation and physical design verification.
 
 ## Notes
 
-The TCL scripts currently contain environment-specific Synopsys and PDK paths. Update these paths to match your own installation before running the flow.
+The TCL scripts contain environment-specific Synopsys and PDK paths. These paths must be updated according to the target installation before executing the scripts.
 
-This project is intended for educational and portfolio demonstration purposes.
+This project is intended for educational purposes and VLSI design portfolio demonstration.
+
+## Author
+
+**Akshitha**
+
+Electronics and Communication Engineering
+
+[GitHub Profile](https://github.com/akshitha92)
+
