@@ -94,13 +94,15 @@ The project follows the digital VLSI design flow:
 The following waveforms demonstrate the functional simulation of the lift group dispatcher. Waveform 2 continues the simulation shown in Waveform 1.
 
 
+![Lift Waveform 1](screenshots/lift_waveform_1.png)
 
+![Lift Waveform 2](screenshots/lift_waveform_2.png)
 
 
 ### 2. Lift Block Diagram
 
 Block-level representation of the lift group dispatcher and lift-car control architecture.
-
+![Lift Block Diagram](screenshots/lift_block_diagram.png)
 
 
 ### 3. Synthesis Results
@@ -108,19 +110,21 @@ Block-level representation of the lift group dispatcher and lift-car control arc
 Synthesis implementation using Synopsys Design Compiler, showing the synthesized design and related results.
 
 
+![Synthesis Result 1](screenshots/lift_synthesis_1.png)
 
+![Synthesis Result 2](screenshots/lift_synthesis_2.png)
 
 
 ### 4. Physical Design – ICC2
 
 Physical design implementation using Synopsys IC Compiler II (ICC2).
-
+![ICC2 Physical Design](screenshots/lift_icc2.png)
 
 
 ### 5. LVS Verification
 
 LVS verification results from the physical design flow.
-
+![LVS Verification](screenshots/lift_lvs.png)
 
 
 ## Physical Design Results
