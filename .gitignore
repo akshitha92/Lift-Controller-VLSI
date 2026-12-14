@@ -1,0 +1,29 @@
+
+# Temporary simulation files
+simv
+simv.daidir/
+csrc/
+*.vcd
+*.fsdb
+*.key
+
+# Synopsys temporary files
+*.svf
+*.log
+*.tmp
+*.swp
+*.mr
+*.syn
+*.pvl
+*.ddc
+alib-*/
+verdiLog/
+novas*
+
+# Backup files
+*.save
+*~
+
+# Operating system files
+.DS_Store
+
